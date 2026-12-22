@@ -172,6 +172,7 @@ livroView.aoClicarNaLista({
       }
       await carregarLivros();
       await carregarAvaliacoes();
+      document.getElementById('titulo-livros').focus();
     } catch (erro) {
       aviso.erro(erro.message);
     }
@@ -199,6 +200,7 @@ avaliacaoView.aoClicarNaLista({
         avaliacaoEditandoId = null;
       }
       await carregarAvaliacoes();
+      document.getElementById('titulo-avaliacoes').focus();
     } catch (erro) {
       aviso.erro(erro.message);
     }
