@@ -19,13 +19,14 @@ function celula(texto, classe = '') {
   return td;
 }
 
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, id, classe, nomeAcessivel) {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = texto;
   button.className = `btn btn-sm ${classe}`;
   button.dataset.acao = acao;
   button.dataset.id = id;
+  button.setAttribute('aria-label', nomeAcessivel);
   return button;
 }
 
@@ -35,8 +36,8 @@ function linha(avaliacao, livros, editandoId) {
   const livro = livros.find((item) => item.id === avaliacao.livroId);
   const acoes = celula('', 'text-end text-nowrap');
   acoes.append(
-    botao('Editar', 'editar', avaliacao.id, 'btn-outline-primary me-1'),
-    botao('Remover', 'remover', avaliacao.id, 'btn-outline-danger'),
+    botao('Editar', 'editar', avaliacao.id, 'btn-outline-primary me-1', `Editar avaliação: ${avaliacao.titulo}`),
+    botao('Remover', 'remover', avaliacao.id, 'btn-outline-danger', `Remover avaliação: ${avaliacao.titulo}`),
   );
   tr.append(celula(avaliacao.id), celula(avaliacao.titulo), celula(avaliacao.nota, 'numero'), celula(livro?.titulo ?? `#${avaliacao.livroId}`), celula(avaliacao.usuarioId), acoes);
   return tr;
